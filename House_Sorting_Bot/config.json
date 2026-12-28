@@ -23,7 +23,7 @@
   },
   "questions": [
     {
-      "title": "Part 1: Choose from the following runes",
+      "title": "Choose from the following runes",
       "options": [
         {
           "label": "Option 1",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "title": "Part 2: Choose from the following runes",
+      "title": "Choose from the following runes",
       "options": [
         {
           "label": "Option 1",
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "title": "Part 3: Choose from the following runes",
+      "title": "Choose from the following runes",
       "options": [
         {
           "label": "Option 1",
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "title": "Part 4: Choose from the following runes",
+      "title": "Choose from the following runes",
       "options": [
         {
           "label": "Option 1",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "title": "Part 5: Choose from the following runes",
+      "title": "Choose from the following runes",
       "options": [
         {
           "label": "Option 1",
