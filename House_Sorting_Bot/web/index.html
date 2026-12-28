@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>House Sorting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0b0d14;
@@ -15,7 +18,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Cinzel', serif;
       background: radial-gradient(circle at top, #171c2e, var(--bg));
       color: var(--text);
       min-height: 100vh;
@@ -34,7 +37,16 @@
       text-align: center;
       box-shadow: 0 20px 60px rgba(0,0,0,0.45);
     }
-    h1 { margin-top: 0; font-size: 1.7rem; }
+    h1 {
+      margin-top: 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.85rem;
+      letter-spacing: 1px;
+    }
+    h2 {
+      font-family: 'Cinzel Decorative', serif;
+      letter-spacing: 0.8px;
+    }
     p.sub { color: var(--muted); margin-bottom: 24px; }
     .options-grid {
       display: grid;
@@ -62,6 +74,7 @@
     .option-card .label {
       padding: 12px;
       font-weight: 600;
+      letter-spacing: 0.5px;
     }
     .wheel-wrap {
       position: relative;
@@ -81,12 +94,14 @@
       z-index: 2;
     }
     button.spin-btn {
+      font-family: 'Cinzel', serif;
       background: var(--accent);
       color: #fff;
       border: none;
       padding: 14px 32px;
       font-size: 1rem;
       font-weight: 700;
+      letter-spacing: 1px;
       border-radius: 10px;
       cursor: pointer;
       margin-top: 12px;
@@ -231,7 +246,7 @@
         ctx.rotate(startAngle + sliceAngle / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 15px system-ui";
+        ctx.font = "bold 15px 'Cinzel', serif";
         ctx.fillText(config.houses[k].name, r - 18, 5);
         ctx.restore();
 
