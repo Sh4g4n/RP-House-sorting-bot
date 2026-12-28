@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Sorting</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #141824;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #171c2e, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    p.sub { color: var(--muted); margin-bottom: 24px; }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .option-card {
+      background: #0f131f;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .option-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .option-card .label {
+      padding: 12px;
+      font-weight: 600;
+    }
+    .wheel-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 16px auto;
+    }
+    .pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid #fff;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+      z-index: 2;
+    }
+    button.spin-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    button.spin-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .odds {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loading">Loading your sorting trial...</div>
+
+    <div id="error-box" class="hidden">
+      <h1>Link Expired</h1>
+      <p class="sub" id="error-msg"></p>
+    </div>
+
+    <div id="quiz-box" class="hidden">
+      <h1 id="q-title"></h1>
+      <p class="sub" id="q-progress"></p>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+
+    <div id="wheel-box" class="hidden">
+      <h1>The Weighted Wheel</h1>
+      <p class="sub">Your choices have shaped the odds. Spin to seal your house.</p>
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="340" height="340"></canvas>
+      </div>
+      <div class="odds" id="odds-list"></div>
+      <button class="spin-btn" id="spin-btn">Spin the Wheel</button>
+      <h2 id="result-text" class="hidden"></h2>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    let config = null;
+    let currentQ = 0;
+    let scores = {};
+    let currentRotation = 0;
+    let houseKeys = [];
+    let percentages = {};
+
+    async function init() {
+      if (!token) return showError("Missing token. Run /sort in Discord again.");
+      const res = await fetch(`/api/config?token=${encodeURIComponent(token)}`);
+      const data = await res.json();
+      if (!res.ok) return showError(data.error || "Invalid link.");
+
+      config = data;
+      houseKeys = Object.keys(config.houses);
+      houseKeys.forEach(k => {
+        scores[k] = config.houses[k].base_weight || 0;
+      });
+
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("quiz-box").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function showError(msg) {
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("error-msg").textContent = msg;
+      document.getElementById("error-box").classList.remove("hidden");
+    }
+
+    function renderQuestion() {
+      const q = config.questions[currentQ];
+      document.getElementById("q-title").textContent = q.title;
+      document.getElementById("q-progress").textContent = `Step ${currentQ + 1} of ${config.questions.length}`;
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const card = document.createElement("div");
+        card.className = "option-card";
+        card.innerHTML = `<img src="${opt.image_url}" alt="${opt.label}"><div class="label">${opt.label}</div>`;
+        card.onclick = () => {
+          Object.entries(opt.weights || {}).forEach(([k, val]) => {
+            if (scores[k] !== undefined) scores[k] += val;
+          });
+          currentQ++;
+          if (currentQ < config.questions.length) renderQuestion();
+          else showWheel();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function showWheel() {
+      document.getElementById("quiz-box").classList.add("hidden");
+      document.getElementById("wheel-box").classList.remove("hidden");
+
+      const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+      const oddsList = document.getElementById("odds-list");
+      oddsList.innerHTML = "";
+      houseKeys.forEach(k => {
+        percentages[k] = (scores[k] / total) * 100;
+        const span = document.createElement("span");
+        span.innerHTML = `<strong style="color:${config.houses[k].color}">${config.houses[k].name}:</strong> ${percentages[k].toFixed(1)}%`;
+        oddsList.appendChild(span);
+      });
+
+      drawWheel(0);
+    }
+
+    function drawWheel(rotationRad) {
+      const canvas = document.getElementById("wheel");
+      const ctx = canvas.getContext("2d");
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let startAngle = rotationRad;
+      houseKeys.forEach(k => {
+        const sliceAngle = (percentages[k] / 100) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, startAngle, startAngle + sliceAngle);
+        ctx.closePath();
+        ctx.fillStyle = config.houses[k].color;
+        ctx.fill();
+        ctx.strokeStyle = "#0b0d14";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Label
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 15px system-ui";
+        ctx.fillText(config.houses[k].name, r - 18, 5);
+        ctx.restore();
+
+        startAngle += sliceAngle;
+      });
+    }
+
+    document.getElementById("spin-btn").onclick = function() {
+      this.disabled = true;
+      const extraSpins = 6 + Math.random() * 4;
+      const targetRotation = currentRotation + extraSpins * Math.PI * 2;
+      const duration = 4500;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4); // Smooth ease-out
+        currentRotation = eased * targetRotation;
+        drawWheel(currentRotation);
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          finishSpin();
+        }
+      }
+      requestAnimationFrame(animate);
+    };
+
+    async function finishSpin() {
+      // Top pointer sits at -PI/2 (270 deg)
+      const norm = ((-Math.PI / 2 - currentRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      let acc = 0;
+      let winner = houseKeys[0];
+      for (const k of houseKeys) {
+        const slice = (percentages[k] / 100) * Math.PI * 2;
+        if (norm >= acc && norm < acc + slice) {
+          winner = k;
+          break;
+        }
+        acc += slice;
+      }
+
+      const res = await fetch("/api/result", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, house_key: winner, percentages })
+      });
+
+      const resultEl = document.getElementById("result-text");
+      resultEl.classList.remove("hidden");
+      if (res.ok) {
+        resultEl.textContent = `You got ${config.houses[winner].name}! Check Discord.`;
+        resultEl.style.color = config.houses[winner].color;
+      } else {
+        resultEl.textContent = "Result recorded failed — link may have expired.";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
