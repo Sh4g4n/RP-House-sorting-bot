@@ -27,18 +27,18 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a0f0a/e67e22?text=Alopex+1",
-          "weights": { "alopex": 15, "strix": 5, "horologium": 0 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+1+-+Rune+1",
+          "weights": { "alopex": 12, "strix": 6, "horologium": 3 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/0a192f/3498db?text=Strix+1",
-          "weights": { "alopex": 0, "strix": 15, "horologium": 5 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+1+-+Rune+2",
+          "weights": { "alopex": 3, "strix": 12, "horologium": 6 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/0a1f14/2ecc71?text=Horologium+1",
-          "weights": { "alopex": 5, "strix": 0, "horologium": 15 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+1+-+Rune+3",
+          "weights": { "alopex": 6, "strix": 3, "horologium": 12 }
         }
       ]
     },
@@ -47,18 +47,18 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a0f0a/e67e22?text=Alopex+2",
-          "weights": { "alopex": 15, "strix": 5, "horologium": 0 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+2+-+Rune+1",
+          "weights": { "alopex": 3, "strix": 12, "horologium": 6 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/0a192f/3498db?text=Strix+2",
-          "weights": { "alopex": 0, "strix": 15, "horologium": 5 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+2+-+Rune+2",
+          "weights": { "alopex": 6, "strix": 3, "horologium": 12 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/0a1f14/2ecc71?text=Horologium+2",
-          "weights": { "alopex": 5, "strix": 0, "horologium": 15 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+2+-+Rune+3",
+          "weights": { "alopex": 12, "strix": 6, "horologium": 3 }
         }
       ]
     },
@@ -67,18 +67,58 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a0f0a/e67e22?text=Alopex+3",
-          "weights": { "alopex": 15, "strix": 5, "horologium": 0 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+3+-+Rune+1",
+          "weights": { "alopex": 6, "strix": 3, "horologium": 12 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/0a192f/3498db?text=Strix+3",
-          "weights": { "alopex": 0, "strix": 15, "horologium": 5 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+3+-+Rune+2",
+          "weights": { "alopex": 12, "strix": 6, "horologium": 3 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/0a1f14/2ecc71?text=Horologium+3",
-          "weights": { "alopex": 5, "strix": 0, "horologium": 15 }
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+3+-+Rune+3",
+          "weights": { "alopex": 3, "strix": 12, "horologium": 6 }
+        }
+      ]
+    },
+    {
+      "title": "Part 4: Choose from the following runes",
+      "options": [
+        {
+          "label": "Option 1",
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+4+-+Rune+1",
+          "weights": { "alopex": 9, "strix": 9, "horologium": 3 }
+        },
+        {
+          "label": "Option 2",
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+4+-+Rune+2",
+          "weights": { "alopex": 3, "strix": 9, "horologium": 9 }
+        },
+        {
+          "label": "Option 3",
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+4+-+Rune+3",
+          "weights": { "alopex": 9, "strix": 3, "horologium": 9 }
+        }
+      ]
+    },
+    {
+      "title": "Part 5: Choose from the following runes",
+      "options": [
+        {
+          "label": "Option 1",
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+5+-+Rune+1",
+          "weights": { "alopex": 3, "strix": 6, "horologium": 12 }
+        },
+        {
+          "label": "Option 2",
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+5+-+Rune+2",
+          "weights": { "alopex": 12, "strix": 3, "horologium": 6 }
+        },
+        {
+          "label": "Option 3",
+          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+5+-+Rune+3",
+          "weights": { "alopex": 6, "strix": 12, "horologium": 3 }
         }
       ]
     }
