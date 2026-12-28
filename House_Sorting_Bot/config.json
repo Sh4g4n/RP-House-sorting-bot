@@ -27,17 +27,17 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+1+-+Rune+1",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586786487549173770/1000060627.jpg?ex=6b333a53&is=6b31e8d3&hm=0040eb29bda3ffc1c251c08662dbae00ae026033c999a0aacceaf00dfd0e42a8&format=webp",
           "weights": { "alopex": 12, "strix": 6, "horologium": 3 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+1+-+Rune+2",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586786487838712011/1000060628.jpg?ex=6b333a53&is=6b31e8d3&hm=c90b3c7a85abd89907443bff10d0b453e0cd6f62b65720856b49a9331c61e039&format=webp",
           "weights": { "alopex": 3, "strix": 12, "horologium": 6 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+1+-+Rune+3",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586786488090230836/1000060629.jpg?ex=6b333a53&is=6b31e8d3&hm=54b61cf8ce1f8b50d3f560aae0e0525e6dad632b1f0713dfe2cd2af8eb5a75e9&format=webp",
           "weights": { "alopex": 6, "strix": 3, "horologium": 12 }
         }
       ]
@@ -47,17 +47,17 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+2+-+Rune+1",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586787219895746640/1000060630.jpg?ex=6b333b02&is=6b31e982&hm=1394f96b7e8be8252d28ba8b7ac2e683a098573f9cc56b9438094407b577bd80&format=webp",
           "weights": { "alopex": 3, "strix": 12, "horologium": 6 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+2+-+Rune+2",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586787220176642068/1000060631.jpg?ex=6b333b02&is=6b31e982&hm=23b28bbb31965c1312e85cf416935b0bda648f23a4942f266a0408ab655c2fff&format=webp",
           "weights": { "alopex": 6, "strix": 3, "horologium": 12 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+2+-+Rune+3",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586787220487147672/1000060632.jpg?ex=6b333b02&is=6b31e982&hm=7ecf3beca2e7be50ec999310b1ed39b6d1d36b7f085b23d6aafce2cb87f9cbed&format=webp",
           "weights": { "alopex": 12, "strix": 6, "horologium": 3 }
         }
       ]
@@ -67,17 +67,17 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+3+-+Rune+1",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586787831995437106/1000060634.jpg?ex=6b333b94&is=6b31ea14&hm=fca06ef641dda737cc7f00ca6be5e0fb10a94c60c748d1a3370284bc6a7c7adc&format=webp",
           "weights": { "alopex": 6, "strix": 3, "horologium": 12 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+3+-+Rune+2",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586787832335433922/1000060633.jpg?ex=6b333b94&is=6b31ea14&hm=3371faa93bc52bdaf08d4021d60c1453e0f57113286888e4091fef0791d83cba&format=webp",
           "weights": { "alopex": 12, "strix": 6, "horologium": 3 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+3+-+Rune+3",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586787832783962183/1000060635.jpg?ex=6b333b94&is=6b31ea14&hm=fe1bed7c3e18800c4e0a86d1058575a3dcc9fdd79b0e6cd95a4fd80016a39dbf&format=webp",
           "weights": { "alopex": 3, "strix": 12, "horologium": 6 }
         }
       ]
@@ -87,17 +87,17 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+4+-+Rune+1",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586792026945487048/1000060636.jpg?ex=6b333f7c&is=6b31edfc&hm=d463040c17699df83e97289cef1b59d27657c6670dbe999352183a02ec8389c6&format=webp",
           "weights": { "alopex": 9, "strix": 9, "horologium": 3 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+4+-+Rune+2",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586792027293487235/1000060637.jpg?ex=6b333f7c&is=6b31edfc&hm=3f1da40a5ec481f349b41b08ead9ad3039b73bf4bcb0fdf6a774185aca137c33&format=webp",
           "weights": { "alopex": 3, "strix": 9, "horologium": 9 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+4+-+Rune+3",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586792027725635655/1000060638.jpg?ex=6b333f7c&is=6b31edfc&hm=3d25657ed7efe40de2c6b472c7b47565883a30359ef9b7982d85e4b96b467308&format=webp&width=384&height=384",
           "weights": { "alopex": 9, "strix": 3, "horologium": 9 }
         }
       ]
@@ -107,17 +107,17 @@
       "options": [
         {
           "label": "Option 1",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+5+-+Rune+1",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586793129707577444/1000060639.jpg?ex=6b334083&is=6b31ef03&hm=b6d255e592fa29427b70350b43d77db2f7c989fa0e75fbda7b73377b6384fc53&format=webp",
           "weights": { "alopex": 3, "strix": 6, "horologium": 12 }
         },
         {
           "label": "Option 2",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+5+-+Rune+2",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586793130571857960/1000060640.jpg?ex=6b334083&is=6b31ef03&hm=d68ebdf28e05f4a101b553bedb4b2c67712deda6b853e8643ab53f326fc7c4b7&format=webp",
           "weights": { "alopex": 12, "strix": 3, "horologium": 6 }
         },
         {
           "label": "Option 3",
-          "image_url": "https://via.placeholder.com/400/1a1a2e/ffffff?text=Set+5+-+Rune+3",
+          "image_url": "https://media.discordapp.net/attachments/1586782752408215603/1586793131225911417/1000060641.jpg?ex=6b334083&is=6b31ef03&hm=87a6ff55a0fb675d3836117daebeebf46883d6f905bb867d71ecb0e6a9417406&format=webp",
           "weights": { "alopex": 6, "strix": 12, "horologium": 3 }
         }
       ]
