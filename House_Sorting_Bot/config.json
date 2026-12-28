@@ -1,0 +1,86 @@
+{
+  "public_url": "https://afloat-blabber-grouped.ngrok-free.dev",
+  "port": 8080,
+  "houses": {
+    "alopex": {
+      "name": "Alopex",
+      "color": "#e67e22",
+      "role_id": 1586399363297710080,
+      "base_weight": 10
+    },
+    "strix": {
+      "name": "Strix",
+      "color": "#3498db",
+      "role_id": 1586400355841745036,
+      "base_weight": 10
+    },
+    "horologium": {
+      "name": "Horologium",
+      "color": "#2ecc71",
+      "role_id": 1586400153039016108,
+      "base_weight": 10
+    }
+  },
+  "questions": [
+    {
+      "title": "Part 1: Choose from the following runes",
+      "options": [
+        {
+          "label": "Option 1",
+          "image_url": "https://via.placeholder.com/400/1a0f0a/e67e22?text=Alopex+1",
+          "weights": { "alopex": 15, "strix": 5, "horologium": 0 }
+        },
+        {
+          "label": "Option 2",
+          "image_url": "https://via.placeholder.com/400/0a192f/3498db?text=Strix+1",
+          "weights": { "alopex": 0, "strix": 15, "horologium": 5 }
+        },
+        {
+          "label": "Option 3",
+          "image_url": "https://via.placeholder.com/400/0a1f14/2ecc71?text=Horologium+1",
+          "weights": { "alopex": 5, "strix": 0, "horologium": 15 }
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Choose from the following runes",
+      "options": [
+        {
+          "label": "Option 1",
+          "image_url": "https://via.placeholder.com/400/1a0f0a/e67e22?text=Alopex+2",
+          "weights": { "alopex": 15, "strix": 5, "horologium": 0 }
+        },
+        {
+          "label": "Option 2",
+          "image_url": "https://via.placeholder.com/400/0a192f/3498db?text=Strix+2",
+          "weights": { "alopex": 0, "strix": 15, "horologium": 5 }
+        },
+        {
+          "label": "Option 3",
+          "image_url": "https://via.placeholder.com/400/0a1f14/2ecc71?text=Horologium+2",
+          "weights": { "alopex": 5, "strix": 0, "horologium": 15 }
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Choose from the following runes",
+      "options": [
+        {
+          "label": "Option 1",
+          "image_url": "https://via.placeholder.com/400/1a0f0a/e67e22?text=Alopex+3",
+          "weights": { "alopex": 15, "strix": 5, "horologium": 0 }
+        },
+        {
+          "label": "Option 2",
+          "image_url": "https://via.placeholder.com/400/0a192f/3498db?text=Strix+3",
+          "weights": { "alopex": 0, "strix": 15, "horologium": 5 }
+        },
+        {
+          "label": "Option 3",
+          "image_url": "https://via.placeholder.com/400/0a1f14/2ecc71?text=Horologium+3",
+          "weights": { "alopex": 5, "strix": 0, "horologium": 15 }
+        }
+      ]
+    }
+  ]
+}
