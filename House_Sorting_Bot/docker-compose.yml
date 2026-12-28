@@ -4,7 +4,6 @@ services:
     container_name: rp-sorting-bot
     restart: unless-stopped
     environment:
-      - environment:
       - DISCORD_TOKEN=${DISCORD_TOKEN}
     ports:
       - "8080:8080"
